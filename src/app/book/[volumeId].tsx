@@ -127,6 +127,11 @@ export default function BookScreen() {
             <Switch value={book.owned} onValueChange={(owned) => save({ owned })} accessibilityLabel={strings.book.owned} />
           </View>
 
+          <View style={styles.ownedRow}>
+            <Text style={[styles.label, { color: c.subtle }]}>{strings.book.recommend}</Text>
+            <Switch value={book.recommended} onValueChange={(recommended) => save({ recommended })} accessibilityLabel={strings.book.recommend} />
+          </View>
+
           <Text style={[styles.label, { color: c.subtle }]}>{strings.book.status}</Text>
           <View style={styles.wrap}>
             {STATUSES.map((s) => (

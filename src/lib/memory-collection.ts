@@ -7,7 +7,7 @@ export function createMemoryCollection(now: () => number = Date.now): Collection
   return {
     async add(result) {
       if (find(result.volumeId) || (result.isbn && findByIsbn(books, result.isbn))) return false;
-      books.push({ ...result, status: "want_to_read", rating: null, note: null, owned: true, addedAt: now() });
+      books.push({ ...result, status: "want_to_read", rating: null, note: null, owned: true, recommended: false, addedAt: now() });
       return true;
     },
     async list() {

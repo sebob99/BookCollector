@@ -32,6 +32,10 @@ _Avoid_: Comment, review
 Whether the user physically has a Book, independent of its Reading status.
 _Avoid_: Bought, in library, have
 
+**Recommended**:
+Whether the user would recommend a Book to others. Off by default, independent of Rating.
+_Avoid_: Liked, favorite, endorsed
+
 **Duplicate**:
 A scanned or found book whose ISBN matches an Owned Book already in the Collection.
 _Avoid_: Double, copy, already added

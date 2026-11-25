@@ -11,10 +11,12 @@ export type Book = SearchResult & {
   note: string | null;
   /** Whether the user physically has this Book, independent of Reading status. */
   owned: boolean;
+  /** Whether the user would recommend this Book to others. */
+  recommended: boolean;
   addedAt: number;
 };
 
-export type BookPatch = Partial<Pick<Book, "status" | "rating" | "note" | "owned">>;
+export type BookPatch = Partial<Pick<Book, "status" | "rating" | "note" | "owned" | "recommended">>;
 
 export interface Collection {
   /** Resolves false (and changes nothing) if the volume, or a Book with the same ISBN, is already in the Collection. */
@@ -39,6 +41,9 @@ export function assertValidPatch(patch: BookPatch): void {
   }
   if (patch.owned !== undefined && typeof patch.owned !== "boolean") {
     throw new RangeError("Owned must be true or false");
+  }
+  if (patch.recommended !== undefined && typeof patch.recommended !== "boolean") {
+    throw new RangeError("Recommended must be true or false");
   }
 }
 

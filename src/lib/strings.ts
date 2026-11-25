@@ -50,6 +50,7 @@ export const strings = {
     removeConfirm: "Remove",
     saveFailed: "Couldn't save your changes.",
     owned: "Owned",
+    recommend: "I would recommend this book",
     alreadyOwned: "Already in your collection",
     notOwnedYet: "On your list, not owned yet",
     markOwned: "Mark as owned",

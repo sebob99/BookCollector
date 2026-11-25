@@ -17,7 +17,7 @@ describe("Collection", () => {
     expect(await c.add(result("a"))).toBe(true);
 
     expect(await c.list()).toEqual([
-      { ...result("a"), status: "want_to_read", rating: null, note: null, owned: true, addedAt: 1000 },
+      { ...result("a"), status: "want_to_read", rating: null, note: null, owned: true, recommended: false, addedAt: 1000 },
     ]);
   });
 
@@ -48,6 +48,21 @@ describe("Collection", () => {
     expect((await c.list())[0].owned).toBe(false);
     await c.update("a", { owned: true });
     expect((await c.list())[0].owned).toBe(true);
+  });
+
+  it("can recommend a Book and withdraw the recommendation", async () => {
+    const c = createMemoryCollection();
+    await c.add(result("a"));
+    await c.update("a", { recommended: true });
+    expect((await c.list())[0].recommended).toBe(true);
+    await c.update("a", { recommended: false });
+    expect((await c.list())[0].recommended).toBe(false);
+  });
+
+  it("rejects a non-boolean recommended", async () => {
+    const c = createMemoryCollection();
+    await c.add(result("a"));
+    await expect(c.update("a", { recommended: 1 as never })).rejects.toThrow(RangeError);
   });
 
   it("lists newest first, with later inserts first on equal timestamps", async () => {

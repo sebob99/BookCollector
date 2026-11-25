@@ -2,7 +2,7 @@ import * as SQLite from "expo-sqlite";
 import { parseIsbn, toIsbn13 } from "./isbn";
 import { assertValidPatch, type Book, type BookPatch, type Collection, type ReadingStatus } from "./collection";
 
-const DB_VERSION = 2;
+const DB_VERSION = 3;
 
 async function migrate(db: SQLite.SQLiteDatabase) {
   const row = await db.getFirstAsync<{ user_version: number }>("PRAGMA user_version");
@@ -47,6 +47,14 @@ async function migrate(db: SQLite.SQLiteDatabase) {
     });
     version = 2;
   }
+  if (version === 2) {
+    await db.withTransactionAsync(async () => {
+      await db.execAsync(`
+        ALTER TABLE books ADD COLUMN recommended INTEGER NOT NULL DEFAULT 0 CHECK (recommended IN (0, 1));
+        PRAGMA user_version = 3;
+      `);
+    });
+  }
 }
 
 type Row = {
@@ -60,6 +68,7 @@ type Row = {
   rating: number | null;
   note: string | null;
   owned: number;
+  recommended: number;
   added_at: number;
 };
 
@@ -74,11 +83,12 @@ const toBook = (r: Row): Book => ({
   rating: r.rating,
   note: r.note,
   owned: r.owned === 1,
+  recommended: r.recommended === 1,
   addedAt: r.added_at,
 });
 
 // Column names come from this fixed map, never from input; values are always bound.
-const PATCH_COLUMNS: Record<keyof BookPatch, string> = { status: "status", rating: "rating", note: "note", owned: "owned" };
+const PATCH_COLUMNS: Record<keyof BookPatch, string> = { status: "status", rating: "rating", note: "note", owned: "owned", recommended: "recommended" };
 
 export async function openSqliteCollection(): Promise<Collection> {
   const db = await SQLite.openDatabaseAsync("collection.db");
